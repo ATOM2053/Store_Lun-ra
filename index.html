@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunéra - ใส่แล้วมั่น เดินแล้วเริ่ด</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --surface-color: #1a1a1a;
+            --surface-glass: rgba(26, 26, 26, 0.85);
+            --primary-gold: #d4af37;
+            --primary-gold-light: #f3e5ab;
+            --primary-gold-dark: #aa8c2c;
+            --text-main: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --border-color: rgba(212, 175, 55, 0.2);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold-dark);
+            border-radius: 4px;
+        }
+
+        /* Navigation Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 400;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(15,15,15,0.5), rgba(15,15,15,0.85)), url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            animation: fadeInDown 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold-light);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 span {
+            color: var(--primary-gold);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-dark));
+            color: #000;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, var(--primary-gold-light), var(--primary-gold));
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 2rem;
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header span {
+            color: var(--primary-gold);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            color: #fff;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid var(--border-color);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-gold-light);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-color);
+            padding: 1.2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-item i {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 2rem;
+            background-color: #121212;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .filter-btn {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-gold);
+            color: #000;
+            border-color: var(--primary-gold);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            font-weight: 500;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--surface-color);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(212, 175, 55, 0.15);
+            border-color: var(--primary-gold);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: #222;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(5px);
+            color: var(--primary-gold);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+
+        .btn-buy {
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Prompt', sans-serif;
+            font-weight: 500;
+        }
+
+        .btn-buy:hover {
+            background: var(--primary-gold);
+            color: #000;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 2rem;
+            background-color: var(--bg-color);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            text-decoration: none;
+            display: block;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--primary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            background: var(--primary-gold);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-copy {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            border: 1px solid var(--primary-gold);
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--primary-gold);
+        }
+
+        .modal-content img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content .modal-price {
+            color: var(--primary-gold);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 75px);
+                background: rgba(15, 15, 15, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                gap: 2rem;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-area">
+                <img src="https://chatgpt.com/s/m_6a57975110a88191a7a6427da0eaefb4" alt="Lunéra Logo" class="logo-img" onerror="this.src='https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=200&q=80'">
+                <span class="logo-text">Lunéra</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">หน้าแรก</a></li>
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="#products">สินค้า</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobileMenu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Luxury & Confidence</span>
+            <h1>ใส่แล้วมั่น <span>เดินแล้วเริ่ด</span></h1>
+            <p>แบรนด์รองเท้าส้นสูงสำหรับผู้หญิงที่ผสานความหรูหรา ความสบาย และความมั่นใจไว้ในทุกย่างก้าว</p>
+            <a href="#products" class="btn-gold">
+                ดูสินค้า <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="section-container">
+            <div class="section-header">
+                <span>About Lunéra</span>
+                <h2>เกี่ยวกับเรา</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=80" alt="Lunéra Store">
+                </div>
+                <div class="about-content">
+                    <h3>ความมั่นใจเริ่มต้นจากก้าวแรกของคุณ</h3>
+                    <p>Lunéra คือร้านรองเท้าส้นสูงสำหรับผู้หญิงที่เชื่อว่าความมั่นใจเริ่มต้นจากก้าวแรก เราคัดสรรรองเท้าดีไซน์สวย คุณภาพดี สวมใส่สบาย เหมาะสำหรับทุกโอกาส ไม่ว่าจะทำงาน ออกเดต หรือร่วมงานสำคัญ เพื่อให้ทุกย่างก้าวของคุณโดดเด่นและเต็มไปด้วยความมั่นใจ</p>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-gem"></i>
+                            <h4>ดีไซน์หรูหรา</h4>
+                            <p>ทันสมัยและโดดเด่นในทุกโอกาส</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-feather"></i>
+                            <h4>ใส่สบายตลอดวัน</h4>
+                            <p>คัดสรรวัสดุนุ่มพิเศษเพื่อคุณ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="section-container">
+            <div class="section-header">
+                <span>Our Collection</span>
+                <h2>สินค้าของเรา</h2>
+            </div>
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+                <button class="filter-btn" data-filter="รองเท้าส้นเข็ม">👠 รองเท้าส้นเข็ม (Stiletto Heels)</button>
+                <button class="filter-btn" data-filter="รองเท้าส้นบล็อก">👡 รองเท้าส้นบล็อก (Block Heels)</button>
+                <button class="filter-btn" data-filter="รองเท้าคัทชู">🩰 รองเท้าคัทชู (Pumps)</button>
+                <button class="filter-btn" data-filter="รองเท้าออกงาน">✨ รองเท้าออกงาน (Party & Evening Heels)</button>
+            </div>
+            <div class="product-grid" id="productGrid">
+                </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <span>Get in Touch</span>
+                <h2>ติดต่อเรา</h2>
+            </div>
+            <div class="contact-grid">
+                <a href="https://www.facebook.com" target="_blank" class="contact-card">
+                    <i class="fa-brands fa-facebook"></i>
+                    <h3>Facebook</h3>
+                    <p>Supanon Saenkaew</p>
+                </a>
+                <a href="https://line.me/ti/p/~forth_0018" target="_blank" class="contact-card">
+                    <i class="fa-brands fa-line"></i>
+                    <h3>LINE</h3>
+                    <p>forth_0018</p>
+                </a>
+                <a href="tel:0650971992" class="contact-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <h3>โทรศัพท์</h3>
+                    <p>065 097 1992</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Lunéra</div>
+            <div class="footer-socials">
+                <a href="https://www.facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://line.me/ti/p/~forth_0018" target="_blank"><i class="fa-brands fa-line"></i></a>
+                <a href="tel:0650971992"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <p class="footer-copy">@2026 Lunéra. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <img id="modalImg" src="" alt="">
+            <h3 id="modalTitle"></h3>
+            <div class="modal-price" id="modalPrice"></div>
+            <p>สนใจสั่งซื้อสินค้ารุ่นนี้ สามารถติดต่อเราได้ทันทีผ่านช่องทางด้านล่างครับ/ค่ะ</p>
+            <a href="https://line.me/ti/p/~forth_0018" target="_blank" class="btn-gold" style="width: 100%; justify-content: center;">
+                <i class="fa-brands fa-line"></i> สั่งซื้อผ่าน LINE (forth_0018)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Luna Stiletto Black",
+                price: 1580,
+                category: "รองเท้าส้นเข็ม",
+                image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1600&q=80"
+            },
+            {
+                id: 2,
+                name: "Golden Grace Heels",
+                price: 1790,
+                category: "รองเท้าส้นบล็อก",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrsMsKwHXgHzm1wH_6TN5LANPONQvZuK43Wg&s"
+            },
+            {
+                id: 3,
+                name: "Elegant Block Nude",
+                price: 1390,
+                category: "รองเท้าส้นบล็อก",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxkxDnyRmDJt4PiDpoG2gaYn3gbG9DzpB87A&s"
+            },
+            {
+                id: 4,
+                name: "Classy Block Black",
+                price: 1490,
+                category: "รองเท้าส้นบล็อก",
+                image: "https://www.royalivyregatta.com/cdn/shop/files/R26SSWD001-2_34b99a52-9c5a-45d4-809a-958c96883648.jpg?v=1779262384&width=1260"
+            },
+            {
+                id: 5,
+                name: "Velvet Pumps",
+                price: 1690,
+                category: "รองเท้าคัทชู",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOSgt7I-Sye8DTHwJzky-mEPyI2Q2HK4Q-w&s"
+            },
+            {
+                id: 6,
+                name: "Office Pumps Beige",
+                price: 1490,
+                category: "รองเท้าคัทชู",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_iDv5kRElppA-mUblrstv4Uvngjq9X-NdSEGvnV3Q8fZTQp2_YSFiLVMW&s=10"
+            },
+            {
+                id: 7,
+                name: "Diamond Party Heels",
+                price: 2480,
+                category: "รองเท้าออกงาน",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo9oRfQbpi0-UrCG_GObJ3FFhT0QPCJnHf17kZRNdgCXVCjHmdEHjps0w&s=10"
+            },
+            {
+                id: 8,
+                name: "Crystal Night Heels",
+                price: 2260,
+                category: "รองเท้าออกงาน",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZDVNL2ofuNkgdNoZ9Cvz2r06yFi7k9bVkloIueChpIVsV5jtx_WyLjOc&s=10"
+            },
+            {
+                id: 9,
+                name: "Royal Black Heels",
+                price: 1990,
+                category: "รองเท้าส้นเข็ม",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpcjr2ICuLWyLq2r80xivV6POPwc2H0YX_2x8_YhVlTMDxa1L49OvfMVeH&s=10"
+            },
+            {
+                id: 10,
+                name: "Pearl Elegant Pumps",
+                price: 9980,
+                category: "รองเท้าส้นเข็ม",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7QN9uopko8lfwgA97EFkcYylFpx0c9DQZK_rGsOlrL19_kINbS5ojLmXa&s=10"
+            }
+        ];
+
+        // DOM Elements
+        const productGrid = document.getElementById('productGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        const orderModal = document.getElementById('orderModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+
+        // Render Products
+        function renderProducts(filter = 'all') {
+            productGrid.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            if (filteredProducts.length === 0) {
+                productGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">ไม่พบสินค้าในหมวดหมู่นี้</p>';
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img-wrapper">
+                        <span class="product-badge">${product.category}</span>
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-footer">
+                            <span class="product-price">฿${product.price.toLocaleString()}</span>
+                            <button class="btn-buy" onclick="openModal('${product.name}', ${product.price}, '${product.image}')">สั่งซื้อ</button>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
+        // Filter Event Listeners
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const filter = button.getAttribute('data-filter');
+                renderProducts(filter);
+            });
+        });
+
+        // Mobile Menu Toggle
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Modal Functionality
+        window.openModal = function(name, price, image) {
+            modalTitle.textContent = name;
+            modalPrice.textContent = `฿${price.toLocaleString()}`;
+            modalImg.src = image;
+            orderModal.classList.add('active');
+        }
+
+        modalClose.addEventListener('click', () => {
+            orderModal.classList.remove('active');
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                orderModal.classList.remove('active');
+            }
+        });
+
+        // Active Nav on Scroll
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Initial Render
+        renderProducts();
+    </script>
+</body>
+</html>
